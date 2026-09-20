@@ -120,7 +120,8 @@ public abstract class AbstractSkVedButtonActor
       return false;
     }
 
-    if( visel.props().getValobj( ViselButton.PROPID_STATE ) == EButtonViselState.DISABLED ) {
+    if( visel.props().getValobj( ViselButton.PROPID_STATE ) == EButtonViselState.DISABLED
+        || !visel.props().getBool( PROPID_IS_ACTIVE ) ) {
       restoreCursor();
       return false;
     }
@@ -152,8 +153,9 @@ public abstract class AbstractSkVedButtonActor
   public boolean onMouseDown( Object aSource, ETsMouseButton aButton, int aState, ITsPoint aCoors, Control aWidget ) {
     VedAbstractVisel visel = vedScreen().model().visels().list().findByKey( props().getStr( PROPID_VISEL_ID ) );
     if( visel != null ) {
-      if( visel.props().getValobj( ViselButton.PROPID_STATE ) == EButtonViselState.DISABLED ) {
-        return false;
+      if( visel.props().getValobj( ViselButton.PROPID_STATE ) == EButtonViselState.DISABLED
+          || !visel.props().getBool( PROPID_IS_ACTIVE ) ) {
+        return false; // если VISEL null, не видим или disabled
       }
       if( aButton == ETsMouseButton.LEFT && aState == 0 ) {
         visel = findMyVisel( aCoors );
