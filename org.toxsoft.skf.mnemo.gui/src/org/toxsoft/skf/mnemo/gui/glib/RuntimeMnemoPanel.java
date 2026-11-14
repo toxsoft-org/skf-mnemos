@@ -11,7 +11,6 @@ import org.toxsoft.core.tsgui.ved.screen.*;
 import org.toxsoft.core.tsgui.ved.screen.cfg.*;
 import org.toxsoft.core.tsgui.ved.screen.impl.*;
 import org.toxsoft.core.tslib.bricks.d2.*;
-import org.toxsoft.core.tslib.utils.*;
 import org.toxsoft.core.tslib.utils.errors.*;
 import org.toxsoft.core.tslib.utils.logs.*;
 import org.toxsoft.core.tslib.utils.logs.impl.*;
@@ -27,17 +26,14 @@ public class RuntimeMnemoPanel
     extends TsPanel
     implements IRuntimeMnemoPanel {
 
+  private final ILogger    logger = LoggerUtils.getLogger( getClass() );
   private final IVedScreen vedScreen;
+  private final Canvas     theCanvas;
 
-  private IVedScreenCfg mnemoCfg = null;
+  private IVedScreenCfg     mnemoCfg = null;
+  private ISkVedEnvironment vedEnv;
 
-  Canvas theCanvas;
-
-  String lastPath = TsLibUtils.EMPTY_STRING;
-
-  ISkVedEnvironment vedEnv;
-
-  private final ILogger logger = LoggerUtils.getLogger( getClass() );
+  // private String lastPath = TsLibUtils.EMPTY_STRING;
 
   /**
    * Constructor.
@@ -229,4 +225,10 @@ public class RuntimeMnemoPanel
   public Point computeSize( int aWHint, int aHHint, boolean aChanged ) {
     return computeSize( aWHint, aHHint );
   }
+
+  @Override
+  public IVedScreen vedScreen() {
+    return vedScreen;
+  }
+
 }
