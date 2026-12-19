@@ -218,14 +218,16 @@ public class SkActorCmdButton
       }
       if( cmdUgwi != null && cmdUgwi != Ugwi.NONE ) {
         Gwid cmdGwid = UgwiKindSkCmd.INSTANCE.getGwid( cmdUgwi );
+        boolean wasException = false;
         try {
           currCommand = vedEnv.sendCommand( cmdGwid, user.skid(), args );
         }
         catch( Throwable e ) {
-          // TsDialogUtils.error( getShell(), e.getMessage() );
+          wasException = true;
+          TsDialogUtils.error( getShell(), e.getMessage() );
           e.printStackTrace();
         }
-        if( currCommand == null ) {
+        if( currCommand == null && !wasException ) {
           TsDialogUtils.error( getShell(), "Unexpected NULL command returned. See stack trace..." ); //$NON-NLS-1$
         }
       }
